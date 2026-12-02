@@ -234,6 +234,9 @@ function availability_examus2_attempt_viewed_handler($event) {
 }
 
 function availability_examus2_hash_snils($userid) {
+    global $CFG;
+    require_once $CFG->dirroot.'/user/profile/lib.php';
+
     $userdata = profile_user_record($userid);
     if (isset($userdata->hash_snils) && $userdata->hash_snils && strpos($userdata->hash_snils, 'pbkdf2') !== 0)
     {
